@@ -9,9 +9,9 @@ function db():PDO
 
         $host = 'localhost';
         $port = '5432';
-        $dbname = 'XXXXX';
+        $dbname = 'velo_nador';
         $user = 'postgres';
-        $password = 'XXXXX';
+        $password = 'med123';
     
         $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
         $pdo = new PDO($dsn,$user,$password);
