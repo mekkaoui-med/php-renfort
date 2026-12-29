@@ -42,11 +42,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <?php endif; ?>
     <form action="velosB.php" method="POST">
         <label for="modele">modele</label>
-        <input type="text" id="modele" name = "modele" value = "">
+        <input type="text" id="modele" name = "modele" value = "<?= htmlspecialchars($modele) ?>">
         <label for="reference" >reference</label>
-        <input type="text" id="reference" name = "reference" value="">
+        <input type="text" id="reference" name = "reference" value="<?= htmlspecialchars($reference) ?>">
         <label for="price">price</label>
-        <input type="text" name="price" id="price" value="">
+        <input type="text" name="price" id="price" value="<?= htmlspecialchars($price) ?>">
         <button  type="submit">add</buttont>
     </form>
 </body>

@@ -1,9 +1,9 @@
 <?php
     $host = 'localhost';
     $port = '5432';
-    $dbname = 'velo_nador';
+    $dbname = 'XXXXX';
     $user = 'postgres';
-    $password = 'med123';
+    $password = 'XXXXX';
     
     $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
 
