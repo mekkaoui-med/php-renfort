@@ -10,7 +10,22 @@ if(!$id){
     http_response_code(404);
     exit('id invalide');
 }
+$error=[];
 try{
+    $stm = db()->prepare(
+        'SELECT COUNT(*) FROM locations WHERE velo_id = :id'
+    );
+    $stm->execute([
+        ':id' =>$id
+    ]);
+    $number = $stm->fetch(PDO::FETCH_ASSOC);
+    if($number > 0){
+        $error[]='have already a reserfation';
+        $message = $error[0];
+        print_r($message) ;
+        
+        
+    }
     $stm = db()->prepare(
         'DELETE FROM velos WHERE id =:id'
     );
