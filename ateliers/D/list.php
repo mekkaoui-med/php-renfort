@@ -2,7 +2,7 @@
 require_once __DIR__ . '/db.php';
 try{
     $stm = db()->prepare(
-        'SELECT modele, reference,prix_jour FROM velos'
+        'SELECT id, modele, reference,prix_jour FROM velos'
     );
     $stm->execute();
     $velos = $stm->fetchAll(PDO::FETCH_ASSOC);
@@ -35,6 +35,12 @@ try{
                     <td><?= $velo['modele'] ?></td>
                     <td><?= $velo['reference'] ?></td>
                     <td><?= $velo['prix_jour'] ?></td>
+                    <td>
+                        <form action="supprime.php" method="POST">
+                            <input type="hidden" name="id" value="<?= $velo['id'] ?>">
+                            <button>delet</button>
+                        </form>
+                    </td>
                 </tr>
                 <?php endforeach;?>
 
